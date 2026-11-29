@@ -61,6 +61,21 @@ class Sponsor extends Model implements HasMedia
     use InteractsWithMedia;
 
     /**
+     * Area in px² a logo covers on the website. A square logo is shown at 56×56 (capped by
+     * LOGO_MAX_HEIGHT), a 6:1 logo at 147×24.
+     */
+    private const int LOGO_AREA = 3600;
+
+    private const int LOGO_MAX_WIDTH = 170;
+
+    private const int LOGO_MAX_HEIGHT = 56;
+
+    /**
+     * Ratio used when the logo's ratio is unknown.
+     */
+    private const float LOGO_FALLBACK_ASPECT_RATIO = 3.0;
+
+    /**
      * Get the columns that should receive a unique identifier.
      *
      * @return array<int, string>
@@ -93,9 +108,45 @@ class Sponsor extends Model implements HasMedia
         $this
             ->addMediaCollection('logo')
             ->registerMediaConversions(function (Media $media): void {
+                if ($media->mime_type === 'image/svg+xml') {
+                    return;
+                }
+
                 $this
                     ->addMediaConversion('thumb')
+                    ->keepOriginalImageFormat()
                     ->height(100 * 2);
             });
+    }
+
+    /**
+     * Width divided by height of the logo, stored on upload by StoreSponsorLogoAspectRatio.
+     * Returns null when there is no logo or the ratio has not been stored yet.
+     */
+    public function logoAspectRatio(): ?float
+    {
+        $aspectRatio = $this->getFirstMedia('logo')?->getCustomProperty('aspect_ratio');
+
+        return is_numeric($aspectRatio) ? (float) $aspectRatio : null;
+    }
+
+    /**
+     * Width and height to render the logo at, so that wide and square logos cover roughly the same area.
+     *
+     * @return array{width: int, height: int}
+     */
+    public function logoDisplaySize(): array
+    {
+        $aspectRatio = $this->logoAspectRatio() ?? self::LOGO_FALLBACK_ASPECT_RATIO;
+
+        $width = sqrt(self::LOGO_AREA * $aspectRatio);
+        $height = sqrt(self::LOGO_AREA / $aspectRatio);
+
+        $scale = min(1, self::LOGO_MAX_WIDTH / $width, self::LOGO_MAX_HEIGHT / $height);
+
+        return [
+            'width' => (int) round($width * $scale),
+            'height' => (int) round($height * $scale),
+        ];
     }
 }

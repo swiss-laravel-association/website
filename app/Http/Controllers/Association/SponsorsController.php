@@ -16,10 +16,10 @@ class SponsorsController extends Controller
             ->description('The companies and individuals supporting the Swiss Laravel Association — founding sponsors, supporters, event hosts and technology partners.');
 
         return view('pages.association.sponsors', [
-            'foundingSponsors' => Sponsor::founding()->active()->orderBy('order')->get(),
-            'supporters' => Sponsor::supporter()->active()->orderBy('order')->get(),
-            'locationSponsors' => Sponsor::location()->active()->orderBy('order')->get(),
-            'technologyPartners' => Sponsor::technology()->active()->orderBy('order')->get(),
+            'foundingSponsors' => Sponsor::founding()->active()->with('media')->orderBy('order')->get(),
+            'supporters' => Sponsor::supporter()->active()->with('media')->orderBy('order')->get(),
+            'locationSponsors' => Sponsor::location()->active()->with('media')->orderBy('order')->get(),
+            'technologyPartners' => Sponsor::technology()->active()->with('media')->orderBy('order')->get(),
             'breadcrumbs' => Breadcrumbs::make()
                 ->add('Association')
                 ->add('Sponsors'),
