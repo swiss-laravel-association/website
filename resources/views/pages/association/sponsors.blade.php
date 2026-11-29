@@ -74,18 +74,43 @@
             @endif
         </div>
 
+        @if ($supporters->isNotEmpty())
+            <div>
+                <x-hero-eyebrow class="mb-2">
+                    Supporting the association
+                </x-hero-eyebrow>
+
+                <flux:heading size="xl" level="2">
+                    Supporters
+                </flux:heading>
+
+                <flux:text>
+                    These companies support the association with a yearly contribution.
+                </flux:text>
+
+                <ul class="mt-12 grid grid-cols-1 min-[450px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8 items-center">
+                    @foreach($supporters as $supporter)
+                        <x-sponsoring.item :img="$supporter->getFirstMediaUrl('logo', 'thumb')"
+                                           :url="$supporter->website"
+                                           :name="$supporter->name"
+                                           :background-color="$supporter->background_color"
+                        />
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <div>
             <x-hero-eyebrow class="mb-2">
                 Who makes our events possible?
             </x-hero-eyebrow>
 
             <flux:heading size="xl" level="2">
-                Event and infrastructure sponsors
+                Event sponsors
             </flux:heading>
 
             <flux:text>
-                These companies support our meetups and infrastructure — providing venues, food and drinks, hosting,
-                and more.
+                These companies support our meetups by providing venues, food and drinks.
             </flux:text>
 
             <ul class="mt-12 grid grid-cols-1 min-[450px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8 items-center">
@@ -99,6 +124,32 @@
             </ul>
 
         </div>
+
+        @if ($technologyPartners->isNotEmpty())
+            <div>
+                <x-hero-eyebrow class="mb-2">
+                    Powered by
+                </x-hero-eyebrow>
+
+                <flux:heading size="xl" level="2">
+                    Technology partners
+                </flux:heading>
+
+                <flux:text>
+                    These companies provide the services we run on, such as hosting and email, free of charge.
+                </flux:text>
+
+                <ul class="mt-12 grid grid-cols-1 min-[450px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8 items-center">
+                    @foreach($technologyPartners as $technologyPartner)
+                        <x-sponsoring.item :img="$technologyPartner->getFirstMediaUrl('logo', 'thumb')"
+                                           :url="$technologyPartner->website"
+                                           :name="$technologyPartner->name"
+                                           :background-color="$technologyPartner->background_color"
+                        />
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
         <x-dither-divider canvasId="ditherDivider1" :speed="0.010" :full-bleed="true" />
 

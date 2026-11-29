@@ -40,4 +40,25 @@ class SponsorFactory extends Factory
             'type' => SponsorType::Location,
         ]);
     }
+
+    public function isSupporter(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'type' => SponsorType::Supporter,
+        ]);
+    }
+
+    public function isTechnologyPartner(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'type' => SponsorType::Technology,
+        ]);
+    }
+
+    public function sponsoredUntil(string $date): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'sponsored_until' => $date,
+        ]);
+    }
 }

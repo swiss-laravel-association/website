@@ -29,4 +29,32 @@ class SponsorBuilder extends Builder
     {
         return $this->where('type', SponsorType::Location);
     }
+
+    /**
+     * @return self<Sponsor>
+     */
+    public function supporter(): self
+    {
+        return $this->where('type', SponsorType::Supporter);
+    }
+
+    /**
+     * @return self<Sponsor>
+     */
+    public function technology(): self
+    {
+        return $this->where('type', SponsorType::Technology);
+    }
+
+    /**
+     * Sponsors without an end date, or whose end date is today or later.
+     *
+     * @return self<Sponsor>
+     */
+    public function active(): self
+    {
+        return $this->where(fn (Builder $query): Builder => $query
+            ->whereNull('sponsored_until')
+            ->orWhereDate('sponsored_until', '>=', today()));
+    }
 }

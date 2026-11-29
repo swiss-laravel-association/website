@@ -27,6 +27,7 @@ class HomepageController extends Controller
             'futureEvents' => $futureEvents,
             'pastEvents' => $pastEvents->query()->limit(6)->get(),
             'sponsors' => Sponsor::query()
+                ->active()
                 ->with(['media'])
                 ->inRandomOrder()
                 ->get(),
