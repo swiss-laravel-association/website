@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Builders\SponsorBuilder;
 use App\Enums\SponsorType;
+use App\Helpers\ImageAspectRatio;
 use Carbon\CarbonImmutable;
 use Database\Factories\SponsorFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
@@ -93,9 +94,28 @@ class Sponsor extends Model implements HasMedia
         $this
             ->addMediaCollection('logo')
             ->registerMediaConversions(function (Media $media): void {
+                if ($media->mime_type === 'image/svg+xml') {
+                    return;
+                }
+
                 $this
                     ->addMediaConversion('thumb')
+                    ->keepOriginalImageFormat()
                     ->height(100 * 2);
             });
+    }
+
+    /**
+     * Width divided by height of the logo, or null when there is no logo or the size cannot be read.
+     */
+    public function logoAspectRatio(): ?float
+    {
+        $media = $this->getFirstMedia('logo');
+
+        if ($media === null) {
+            return null;
+        }
+
+        return ImageAspectRatio::forFile($media->getPath());
     }
 }

@@ -5,6 +5,8 @@ use App\Actions\Sponsors\DeleteSponsor;
 use App\Actions\Sponsors\UpdateSponsor;
 use App\Enums\SponsorType;
 use App\Models\Sponsor;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 it('creates a sponsor', function (): void {
     $sponsor = app(CreateSponsor::class)->handle([
@@ -51,4 +53,15 @@ it('ignores keys that are not sponsor fields', function (): void {
 
     expect($sponsor->fresh()->ulid)->not->toBe('forced-ulid')
         ->and($sponsor->fresh()->name)->toBe('New');
+});
+
+it('does not create a thumb conversion for svg logos', function (): void {
+    Storage::fake('public');
+
+    $sponsor = Sponsor::factory()->create();
+    $media = $sponsor->addMedia(UploadedFile::fake()->createWithContent('logo.svg', '<svg viewBox="0 0 10 10"></svg>'))
+        ->toMediaCollection('logo', 'public');
+
+    expect($media->hasGeneratedConversion('thumb'))->toBeFalse()
+        ->and($sponsor->getFirstMediaUrl('logo', 'thumb'))->toEndWith('logo.svg');
 });
