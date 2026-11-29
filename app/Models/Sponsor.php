@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Builders\SponsorBuilder;
 use App\Enums\SponsorType;
-use App\Helpers\ImageAspectRatio;
 use Carbon\CarbonImmutable;
 use Database\Factories\SponsorFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
@@ -106,16 +105,13 @@ class Sponsor extends Model implements HasMedia
     }
 
     /**
-     * Width divided by height of the logo, or null when there is no logo or the size cannot be read.
+     * Width divided by height of the logo, stored on upload by StoreSponsorLogoAspectRatio.
+     * Returns null when there is no logo or the ratio has not been stored yet.
      */
     public function logoAspectRatio(): ?float
     {
-        $media = $this->getFirstMedia('logo');
+        $aspectRatio = $this->getFirstMedia('logo')?->getCustomProperty('aspect_ratio');
 
-        if ($media === null) {
-            return null;
-        }
-
-        return ImageAspectRatio::forFile($media->getPath());
+        return is_numeric($aspectRatio) ? (float) $aspectRatio : null;
     }
 }
