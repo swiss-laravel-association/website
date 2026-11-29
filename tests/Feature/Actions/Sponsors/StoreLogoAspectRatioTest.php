@@ -38,3 +38,19 @@ it('backfills the aspect ratio of existing logos', function (): void {
 
     expect($sponsor->fresh()->logoAspectRatio())->toBe(2.0);
 });
+
+it('sizes logos so wide and square logos cover a similar area', function (string $viewBox, array $expected): void {
+    $sponsor = Sponsor::factory()->create();
+    $sponsor->addMedia(UploadedFile::fake()->createWithContent('logo.svg', "<svg viewBox=\"{$viewBox}\"></svg>"))
+        ->toMediaCollection('logo', 'public');
+
+    expect($sponsor->logoDisplaySize())->toBe($expected);
+})->with([
+    '6:1' => ['0 0 600 100', ['width' => 147, 'height' => 24]],
+    'square, capped by max height' => ['0 0 100 100', ['width' => 56, 'height' => 56]],
+    '20:1, capped by max width' => ['0 0 2000 100', ['width' => 170, 'height' => 9]],
+]);
+
+it('uses a 3:1 ratio when the logo ratio is unknown', function (): void {
+    expect(Sponsor::factory()->create()->logoDisplaySize())->toBe(['width' => 104, 'height' => 35]);
+});

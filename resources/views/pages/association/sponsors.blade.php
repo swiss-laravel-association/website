@@ -16,13 +16,9 @@
             </flux:text>
 
             <div>
-                <ul class="mt-12 grid grid-cols-1 min-[450px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8 items-center">
+                <ul class="mt-12 grid grid-cols-1 min-[450px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                     @foreach($foundingSponsors as $foundingSponsor)
-                        <x-sponsoring.item :img="$foundingSponsor->getFirstMediaUrl('logo', 'thumb')"
-                                           :url="$foundingSponsor->website"
-                                           :name="$foundingSponsor->name"
-                                           :background-color="$foundingSponsor->background_color"
-                        />
+                        <x-sponsoring.item :sponsor="$foundingSponsor" />
                     @endforeach
                 </ul>
             </div>
@@ -88,13 +84,9 @@
                     These companies support the association with a yearly contribution.
                 </flux:text>
 
-                <ul class="mt-12 grid grid-cols-1 min-[450px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8 items-center">
+                <ul class="mt-12 grid grid-cols-1 min-[450px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                     @foreach($supporters as $supporter)
-                        <x-sponsoring.item :img="$supporter->getFirstMediaUrl('logo', 'thumb')"
-                                           :url="$supporter->website"
-                                           :name="$supporter->name"
-                                           :background-color="$supporter->background_color"
-                        />
+                        <x-sponsoring.item :sponsor="$supporter" />
                     @endforeach
                 </ul>
             </div>
@@ -113,13 +105,9 @@
                 These companies support our meetups by providing venues, food and drinks.
             </flux:text>
 
-            <ul class="mt-12 grid grid-cols-1 min-[450px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8 items-center">
+            <ul class="mt-12 grid grid-cols-1 min-[450px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                 @foreach($locationSponsors as $locationSponsor)
-                    <x-sponsoring.item :img="$locationSponsor->getFirstMediaUrl('logo', 'thumb')"
-                                       :url="$locationSponsor->website"
-                                       :name="$locationSponsor->name"
-                                       :background-color="$locationSponsor->background_color"
-                    />
+                    <x-sponsoring.item :sponsor="$locationSponsor" />
                 @endforeach
             </ul>
 
@@ -139,13 +127,9 @@
                     These companies provide the services we run on, such as hosting and email, free of charge.
                 </flux:text>
 
-                <ul class="mt-12 grid grid-cols-1 min-[450px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8 items-center">
+                <ul class="mt-12 grid grid-cols-1 min-[450px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                     @foreach($technologyPartners as $technologyPartner)
-                        <x-sponsoring.item :img="$technologyPartner->getFirstMediaUrl('logo', 'thumb')"
-                                           :url="$technologyPartner->website"
-                                           :name="$technologyPartner->name"
-                                           :background-color="$technologyPartner->background_color"
-                        />
+                        <x-sponsoring.item :sponsor="$technologyPartner" />
                     @endforeach
                 </ul>
             </div>
