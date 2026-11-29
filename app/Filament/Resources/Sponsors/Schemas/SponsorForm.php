@@ -6,6 +6,7 @@ namespace App\Filament\Resources\Sponsors\Schemas;
 
 use App\Enums\SponsorType;
 use Filament\Forms\Components\ColorPicker;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
@@ -24,6 +25,8 @@ class SponsorForm
                 Select::make('type')
                     ->options(SponsorType::class)
                     ->required(),
+                DatePicker::make('sponsored_until')
+                    ->helperText('Leave empty if the sponsorship does not end. The sponsor is hidden on the website after this date.'),
                 SpatieMediaLibraryFileUpload::make('logo')
                     ->disk('public')
                     ->collection('logo'),

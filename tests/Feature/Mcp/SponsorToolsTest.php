@@ -223,3 +223,46 @@ it('rejects a non-hex background color on update', function (): void {
 
     expect($sponsor->refresh()->background_color)->toBe('#000');
 });
+
+it('creates a supporter with an end date', function (): void {
+    $user = userWithAbilities(Ability::SponsorsCreate);
+
+    WebsiteServer::actingAs($user)->tool(CreateSponsorTool::class, [
+        'name' => 'Acme',
+        'website' => 'https://acme.test',
+        'type' => 'supporter',
+        'sponsored_until' => '2027-12-31',
+    ])->assertOk()->assertHasNoErrors();
+
+    expect(Sponsor::query()->sole())
+        ->type->toBe(SponsorType::Supporter)
+        ->sponsored_until->toDateString()->toBe('2027-12-31');
+});
+
+it('rejects a sponsored_until value that is not a Y-m-d date', function (): void {
+    $user = userWithAbilities(Ability::SponsorsCreate);
+
+    WebsiteServer::actingAs($user)->tool(CreateSponsorTool::class, [
+        'name' => 'Acme',
+        'website' => 'https://acme.test',
+        'type' => 'supporter',
+        'sponsored_until' => '31.12.2027',
+    ])->assertHasErrors(['sponsored until']);
+
+    expect(Sponsor::query()->count())->toBe(0);
+});
+
+it('sets and clears the end date on update', function (): void {
+    $user = userWithAbilities(Ability::SponsorsUpdate);
+    $sponsor = Sponsor::factory()->isTechnologyPartner()->create();
+
+    WebsiteServer::actingAs($user)->tool(UpdateSponsorTool::class, ['ulid' => $sponsor->ulid, 'sponsored_until' => '2027-01-31'])
+        ->assertHasNoErrors();
+
+    expect($sponsor->refresh()->sponsored_until->toDateString())->toBe('2027-01-31');
+
+    WebsiteServer::actingAs($user)->tool(UpdateSponsorTool::class, ['ulid' => $sponsor->ulid, 'sponsored_until' => null])
+        ->assertHasNoErrors();
+
+    expect($sponsor->refresh()->sponsored_until)->toBeNull();
+});

@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Sponsor;
+
 it('returns a successful response', function (): void {
     $response = $this->get('/');
 
@@ -23,4 +25,16 @@ it('renders a title and meta description on the homepage', function (): void {
 
     $response->assertSee('<title>Swiss Laravel Association | Laravel Meetups in Switzerland</title>', false);
     $response->assertSee('<meta name="description"', false);
+});
+
+it('does not list sponsors whose sponsorship has ended', function (): void {
+    $this->travelTo('2026-06-15 12:00:00');
+
+    Sponsor::factory()->isSupporter()->sponsoredUntil('2026-06-14')->create(['name' => 'Expired Co']);
+    Sponsor::factory()->isSupporter()->sponsoredUntil('2027-06-15')->create(['name' => 'Current Co']);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertDontSeeText('Expired Co')
+        ->assertSeeText('Current Co');
 });

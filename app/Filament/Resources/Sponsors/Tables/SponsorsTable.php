@@ -21,6 +21,9 @@ class SponsorsTable
                 TextColumn::make('name')
                     ->searchable(),
                 TextColumn::make('type'),
+                TextColumn::make('sponsored_until')
+                    ->date()
+                    ->placeholder('No end date'),
             ])
             ->recordActions([
                 EditAction::make(),
