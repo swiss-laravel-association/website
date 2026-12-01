@@ -7,14 +7,13 @@ use Database\Factories\TalkFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
 use Spatie\Sitemap\Contracts\Sitemapable;
 use Spatie\Sitemap\Tags\Url;
-use Spatie\Sluggable\HasSlug;
+use Spatie\Sluggable\HasSlugWithUlids;
 use Spatie\Sluggable\SlugOptions;
 
 /**
@@ -52,10 +51,9 @@ class Talk extends Model implements Sitemapable
     /** @use HasFactory<TalkFactory> */
     use HasFactory;
 
-    use HasSlug, HasSlugUlidPermalink {
-        HasSlugUlidPermalink::resolveRouteBinding insteadof HasSlug;
+    use HasSlugUlidPermalink, HasSlugWithUlids {
+        HasSlugUlidPermalink::resolveRouteBinding insteadof HasSlugWithUlids;
     }
-    use HasUlids;
 
     /**
      * Get the columns that should receive a unique identifier.
