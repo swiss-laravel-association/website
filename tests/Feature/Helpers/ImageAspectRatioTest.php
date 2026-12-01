@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Helpers\ImageAspectRatio;
 
 it('reads the aspect ratio from an svg viewBox', function (): void {
