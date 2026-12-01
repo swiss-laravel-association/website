@@ -11,7 +11,7 @@
         "filament/filament": "^5.6",
         "filament/spatie-laravel-media-library-plugin": "^5.6",
         "laravel/framework": "^13.0",
-        "laravel/head": "^0.2.2",
+        "laravel/head": "^0.3.0",
         "laravel/mcp": "^1.1",
         "laravel/sanctum": "^4.3",
         "laravel/tinker": "^3.0.0",
